@@ -52,12 +52,12 @@ function handleError(error) {
 	renderError(error);
 }
 
-function handleOfflineStatus() {
+export function handleOfflineStatus() {
 	scheduleNextAlarm();
 	renderWarning('offline');
 }
 
-async function update() {
+export async function update() {
 	if (navigator.onLine) {
 		try {
 			await updateNotificationCount();
@@ -129,8 +129,10 @@ async function addHandlers() {
 	}
 }
 
-async function init() {
+export async function init() {
 	browser.alarms.onAlarm.addListener(update);
+	globalThis.addEventListener('online', update);
+	globalThis.addEventListener('offline', handleOfflineStatus);
 	scheduleNextAlarm();
 
 	browser.runtime.onMessage.addListener(onMessage);
